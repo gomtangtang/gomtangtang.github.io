@@ -12,3 +12,16 @@
 .market-financial-title{font-size:15px;font-weight:650;margin:12px 0 6px;color:var(--text,#e7ecf3)}
 @media(max-width:600px){.market-panel:has(.market-chart-mobile){padding:9px}.market-chart-mobile{height:350px;border-radius:7px}.market-chart-footer{gap:2px}.market-chart-link{padding:0 4px}}
 @media(max-width:360px){.market-chart-mobile{height:330px}.market-chart-footer{font-size:10px}}
+
+/* TradingView dark-mode background (including during widget loading). */
+.market-chart-mobile,
+.market-chart-mobile .tradingview-widget-container,
+.market-chart-mobile .tradingview-widget-container__widget {
+  color-scheme: dark;
+  background-color: #0d1117;
+}
+.market-chart-mobile iframe {
+  color-scheme: dark;
+  background-color: #0d1117;
+  width: 100%;
+}
