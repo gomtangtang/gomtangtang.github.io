@@ -4,6 +4,8 @@ on:
     branches: [main]
   schedule:
     - cron: '23 1 * * *'
+    # US market window (UTC, includes DST and after-close buffer).
+    - cron: '2-57/5 13-21 * * 1-5'
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,6 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: github.event_name != 'schedule' || github.event.schedule == '23 1 * * *' || vars.YAHOO_DISPLAY_ALLOWED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -21,10 +24,36 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: UTC cache date
+        id: day
+        run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: sec-cache
+        with:
+          path: data/adi-sec.json
+          key: adi-sec-v1-${{ steps.day.outputs.date }}
       - name: Refresh official SEC figures
+        if: steps.sec-cache.outputs.cache-hit != 'true'
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
         run: python scripts/update_sec.py
+      - name: Validate SEC cache
+        id: sec-valid
+        run: |
+          python - <<'PYSEC'
+          import json, os
+          from pathlib import Path
+          try:
+              d=json.loads(Path('data/adi-sec.json').read_text())
+              valid=bool(d.get('period_end') and d.get('metrics'))
+          except (OSError, ValueError): valid=False
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('valid='+str(valid).lower()+'\n')
+          PYSEC
+      - uses: actions/cache/save@v4
+        if: steps.sec-cache.outputs.cache-hit != 'true' && steps.sec-valid.outputs.valid == 'true'
+        with:
+          path: data/adi-sec.json
+          key: adi-sec-v1-${{ steps.day.outputs.date }}
       - name: Set default valuation status
         env:
           YAHOO_DISPLAY_ALLOWED: ${{ vars.YAHOO_DISPLAY_ALLOWED }}
@@ -35,13 +64,24 @@ jobs:
           status = 'unavailable' if os.environ.get('YAHOO_DISPLAY_ALLOWED') == 'true' else 'disabled'
           Path('data/valuation.json').write_text(json.dumps({'status':status,'ticker':'ADI'}))
           PYDATA
-      - name: Refresh annual EPS estimates and daily close
+      - uses: actions/cache/restore@v4
+        if: vars.YAHOO_DISPLAY_ALLOWED == 'true'
+        id: eps-cache
+        with:
+          path: .valuation-cache/eps.json
+          key: adi-eps-v2-${{ steps.day.outputs.date }}
+      - name: Refresh recent price and daily EPS estimates
         if: vars.YAHOO_DISPLAY_ALLOWED == 'true'
         continue-on-error: true
         timeout-minutes: 4
         run: |
           python -m pip install 'yfinance>=0.2.65,<2'
-          python scripts/update_valuation.py --output data/valuation.json
+          python scripts/update_valuation.py --output data/valuation.json --eps-cache .valuation-cache/eps.json
+      - uses: actions/cache/save@v4
+        if: vars.YAHOO_DISPLAY_ALLOWED == 'true' && steps.eps-cache.outputs.cache-hit != 'true' && hashFiles('.valuation-cache/eps.json') != ''
+        with:
+          path: .valuation-cache/eps.json
+          key: adi-eps-v2-${{ steps.day.outputs.date }}
       - name: Set optional analytics site
         env:
           GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
@@ -57,7 +97,7 @@ jobs:
       - name: Prepare static website
         run: |
           mkdir -p _site
-          rsync -a --exclude='_site/' --exclude='.git/' --exclude='.github/' --exclude='scripts/' --exclude='README.md' --exclude='__pycache__/' ./ _site/
+          rsync -a --exclude='_site/' --exclude='.git/' --exclude='.github/' --exclude='scripts/' --exclude='README.md' --exclude='__pycache__/' --exclude='.valuation-cache/' ./ _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
