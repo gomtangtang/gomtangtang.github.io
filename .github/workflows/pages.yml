@@ -1,0 +1,57 @@
+name: SEC data and Pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh official SEC figures
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: python scripts/update_sec.py
+      - name: Set optional analytics site
+        env:
+          GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
+        run: |
+          python - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          code=os.environ.get('GOATCOUNTER_CODE','').strip()
+          if code and not re.fullmatch(r'[a-z0-9][a-z0-9-]*', code): raise ValueError('Invalid GoatCounter code')
+          Path('data/site-config.json').write_text(json.dumps({'goatcounter_code':code}))
+          PY
+      - uses: actions/configure-pages@v5
+      - name: Prepare static website
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='_site/' --exclude='.git/' --exclude='.github/' --exclude='scripts/' --exclude='README.md' --exclude='__pycache__/' ./ _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
