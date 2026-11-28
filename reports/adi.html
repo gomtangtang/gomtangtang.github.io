@@ -25,26 +25,19 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:0}body{font-family:var(--f
 </style><meta content="아나로그디바이스(ADI)의 산업별 매출, AI 데이터센터·로봇 인프라, 2027년 가이던스, 재무 및 밸류에이션 분석 보고서." name="description"/><meta content="#0d1117" name="theme-color"/><link href="https://gomtangtang.github.io/reports/adi.html" rel="canonical"/><meta content="곰탕이의 보물창고" property="og:site_name"/>
 <link rel="stylesheet" href="../assets/market.css?v=dark3"/>
 <style id="tradingview-dark-lock">
-.market-chart-mobile.tv-dark-component {
-  color-scheme: dark !important;
-  background: #0d1117 !important;
-  --tv-widget-background-color: #0d1117;
-  --tv-widget-text-color: #e7ecf3;
-  --tv-widget-price-text-color: #e7ecf3;
-  --tv-widget-accent-color: #a3d6ce;
-  --tv-widget-scales-font-color: #a7b4c5;
-  --tv-widget-popup-background-color: #141b24;
-  --tv-widget-tooltip-text-color: #e7ecf3;
-  --tv-widget-tooltip-background-color: #141b24;
-  --tv-widget-font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  width: 100%; min-width: 0; height: 420px; display: flex; flex-direction: column;
-  border: 1px solid var(--line,#2b3542); border-radius: 9px; overflow: hidden;
-}
-.tv-dark-component tv-mini-chart {display:block; width:100%; min-width:0; min-height:0; height:calc(100% - 24px); flex:1 1 auto; color-scheme:dark; background:#0d1117;}
-.tv-dark-component .tradingview-widget-copyright {flex:0 0 24px; font-size:11px; line-height:24px; text-align:center;}
-.tv-chart-placeholder {display:flex; flex-direction:column; justify-content:center; align-items:center; gap:12px; height:100%; min-height:180px; font-size:13px; color:#a7b4c5; text-align:center; padding:12px;}
-@media(max-width:600px){.market-chart-mobile.tv-dark-component{height:350px;}}
-@media(max-width:360px){.market-chart-mobile.tv-dark-component{height:330px;}}
+.market-chart-mobile.tv-dark-component{color-scheme:dark!important;background:#0d1117!important;width:100%;min-width:0;height:auto!important;display:flex;flex-direction:column;border:1px solid var(--line,#2b3542);border-radius:9px;overflow:hidden}
+.tv-range-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:8px;border-bottom:1px solid var(--line,#2b3542);background:#0d1117}
+.tv-range-controls button{appearance:none;min-width:0;min-height:44px;border:1px solid transparent;border-radius:6px;background:transparent;color:#a7b4c5;font-family:inherit;font-weight:600;line-height:1.2;font-size:13px;cursor:pointer;white-space:nowrap;padding:6px 3px;touch-action:manipulation}
+.tv-range-controls button[aria-pressed="true"]{background:#203333;color:#a3d6ce;border-color:#375453;font-weight:700}
+.tv-range-controls button:focus-visible{outline:2px solid #a3d6ce;outline-offset:-2px}
+.tv-range-stage{position:relative;width:100%;height:396px;min-width:0;background:#0d1117;color-scheme:dark}
+.tv-range-stage>.tradingview-widget-container{display:flex!important;flex-direction:column;width:100%;height:100%;min-width:0;background:#0d1117;color-scheme:dark}
+.tv-range-stage .tradingview-widget-container__widget{height:calc(100% - 24px);width:100%;flex:1 1 auto;min-height:0;background:#0d1117;color-scheme:dark}
+.tv-range-stage iframe{width:100%;max-width:100%;border:0;display:block;color-scheme:dark;background:#0d1117}
+.tv-range-stage .tradingview-widget-copyright{flex:0 0 24px;font-size:11px;line-height:24px;text-align:center;white-space:nowrap}
+.tv-chart-placeholder{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;height:100%;font-size:13px;color:#a7b4c5;text-align:center;padding:12px}
+@media(max-width:600px){.tv-range-stage{height:330px}.tv-range-controls{padding:5px;gap:2px}.tv-range-controls button{font-size:12px;min-height:44px}}
+@media(max-width:360px){.tv-range-stage{height:300px}}
 </style><style>
 .forward-valuation{margin:18px 0 22px;padding:0;min-width:0;border-top:1px solid var(--line,#2b3542)}
 .forward-valuation .forward-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
@@ -55,10 +48,40 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:0}body{font-family:var(--f
 .forward-valuation .forward-note{font-size:12px;line-height:1.65;overflow-wrap:anywhere}
 @media(max-width:480px){.forward-valuation .forward-cell{padding:10px 8px}}
 </style></head><body><header class="site-header topbar" id="top"><div class="site-nav"><a aria-label="보고서 목록으로 돌아가기" class="site-brand" href="../"><svg aria-hidden="true" fill="none" height="21" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="21"><rect height="16" rx="2" width="18" x="3" y="4"></rect><path d="M3 10h18M10 10v10M13 14h4M13 17h4"></path></svg>곰탕이의 보물창고</a><div class="site-actions"><span class="report-brand-ticker">ADI / NASDAQ</span><a href="../">목록</a><button aria-label="인쇄 또는 PDF 저장" class="print-btn" onclick="window.print()" type="button">PDF</button></div></div><div aria-hidden="true" class="progress-line" id="progressLine"></div></header><header class="hero"><div class="hero-inner"><div class="kicker">Equity research   /   Semiconductors</div><h1>Analog Devices <span style="color:var(--accent)">ADI</span></h1><p>산업별 매출 · AI 데이터센터 · 로봇 인프라 · 2027~2028 성장 전망 · 펀더멘탈 및 적정주가</p><div class="hero-meta"><span>NASDAQ: ADI</span><span>기준일 2026.11.29</span><span>USD 기준</span><span>이전 분석 통합본 · 원문 재검증 미실시</span></div><div class="hero-flags"><span>아날로그 반도체</span><span>피지컬 AI</span><span>산업 자동화</span><span>AI 인프라</span></div></div></header><div class="layout"><nav aria-label="보고서 목차" class="toc"><strong>REPORT CONTENTS</strong><div class="nav-group">01 / BUSINESS</div><a href="#s1"><span>01</span>투자 요약</a><a href="#s2"><span>02</span>사업·기술</a><a href="#s3"><span>03</span>산업별 매출</a><a href="#s4"><span>04</span>로봇 수혜</a><a href="#s5"><span>05</span>경쟁·협력</a><div class="nav-group">02 / FINANCIALS</div><a href="#s6"><span>06</span>실적·재무</a><a href="#s7"><span>07</span>2027 가이던스</a><a href="#s8"><span>08</span>밸류에이션</a><a href="#s9"><span>09</span>주가 시나리오</a><div class="nav-group">03 / RISK &amp; EVENTS</div><a href="#s10"><span>10</span>어닝 이력</a><a href="#s11"><span>11</span>투자 위험</a><a href="#s12"><span>12</span>주요 일정</a><div class="nav-group">04 / SUMMARY</div><a href="#s13"><span>13</span>투자 결론</a><a href="#s14"><span>14</span>자료 기준</a><div class="nav-foot">14개 섹션 · 2개 계산기<br/>실시간 시세 연동 없음</div></nav><details class="mobile-nav"><summary>목차 · 14개 섹션</summary><div class="mobile-links"><a href="#s1">01  투자 요약</a><a href="#s2">02  사업·기술</a><a href="#s3">03  산업별 매출</a><a href="#s4">04  로봇 수혜</a><a href="#s5">05  경쟁·협력</a><a href="#s6">06  실적·재무</a><a href="#s7">07  2027 가이던스</a><a href="#s8">08  밸류에이션</a><a href="#s9">09  주가 시나리오</a><a href="#s10">10  어닝 이력</a><a href="#s11">11  투자 위험</a><a href="#s12">12  주요 일정</a><a href="#s13">13  투자 결론</a><a href="#s14">14  자료 기준</a></div></details><main><section class="market-panel" aria-label="ADI 시장 데이터"><div class="market-kicker">MARKET DATA · NASDAQ:ADI</div><h2>ADI 주가 및 공식 재무 데이터</h2><div class="market-chart-mobile tv-dark-component" aria-label="ADI 주가 차트">
-<tv-mini-chart symbol="NASDAQ:ADI" theme="dark" aria-label="Analog Devices 주가 차트"><div class="tv-chart-placeholder"><span>TradingView 차트 로딩 중</span><a href="https://www.tradingview.com/symbols/NASDAQ-ADI/" target="_blank" rel="noopener noreferrer">원본 차트 열기 ↗</a></div></tv-mini-chart>
-<div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/NASDAQ-ADI/" rel="noopener nofollow" target="_blank">ADI 주가</a> by TradingView</div>
-<script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-mini-chart.js"></script>
-</div><div class="market-chart-footer"><span>거래소에 따라 시세 지연 가능</span><a class="market-chart-link" href="https://www.tradingview.com/symbols/NASDAQ-ADI/" target="_blank" rel="noopener noreferrer">상세 차트 ↗</a></div><h3 class="market-financial-title">SEC 공식 재무 데이터</h3><div class="market-grid"><div class="market-stat"><span>연간 매출</span><strong data-sec-key="revenue">—</strong></div><div class="market-stat"><span>영업이익</span><strong data-sec-key="operating_income">—</strong></div><div class="market-stat"><span>순이익</span><strong data-sec-key="net_income">—</strong></div><div class="market-stat"><span>희석 EPS</span><strong data-sec-key="diluted_eps">—</strong></div><div class="market-stat"><span>영업현금흐름</span><strong data-sec-key="operating_cash_flow">—</strong></div><div class="market-stat"><span>잉여현금흐름*</span><strong data-sec-key="free_cash_flow">—</strong></div></div><p data-sec-status aria-live="polite">SEC 공시 데이터 연결 대기 중</p><small>* 잉여현금흐름 = 영업현금흐름 − 유형자산 취득액. USD 기준. 기존 보고서의 분석 시점 수치와 다를 수 있습니다. <a href="https://www.sec.gov/edgar/browse/?CIK=6281" target="_blank" rel="noopener">SEC 공시 원문</a></small>
+<div class="tv-range-controls" role="group" aria-label="차트 조회 기간">
+<button type="button" data-tv-range="1M" aria-pressed="false">1개월</button>
+<button type="button" data-tv-range="3M" aria-pressed="false">3개월</button>
+<button type="button" data-tv-range="12M" aria-pressed="true">1년</button>
+<button type="button" data-tv-range="60M" aria-pressed="false">5년</button>
+<button type="button" data-tv-range="ALL" aria-pressed="false">전체</button>
+</div>
+<div class="tv-range-stage" id="adi-range-stage" aria-label="선택 기간 주가 차트"><div class="tv-chart-placeholder">TradingView 차트 로딩 중<a href="https://www.tradingview.com/symbols/NASDAQ-ADI/" target="_blank" rel="noopener noreferrer">원본 차트 열기 ↗</a></div></div>
+</div>
+<script id="adi-chart-range-script">
+(()=>{
+ const stage=document.getElementById('adi-range-stage');
+ const controls=document.querySelectorAll('[data-tv-range]');
+ const periods={'1M':'60','3M':'D','12M':'D','60M':'W','ALL':'M'};
+ const url='https://www.tradingview.com/symbols/NASDAQ-ADI/';
+ let current=null;
+ function load(range){
+  if(!Object.hasOwn(periods,range)||current===range)return;
+  current=range;
+  controls.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tvRange===range)));
+  const wrap=document.createElement('div'); wrap.className='tradingview-widget-container';
+  const widget=document.createElement('div');widget.className='tradingview-widget-container__widget';
+  const credit=document.createElement('div');credit.className='tradingview-widget-copyright';
+  const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener nofollow';link.textContent='ADI stock chart';
+  credit.append(link,document.createTextNode(' by TradingView'));
+  const script=document.createElement('script');script.type='text/javascript';script.async=true;script.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+  script.textContent=JSON.stringify({autosize:true,symbol:'NASDAQ:ADI',interval:periods[range],range,timezone:'Asia/Seoul',theme:'dark',backgroundColor:'#0d1117',gridColor:'rgba(167,180,197,0.08)',style:'3',locale:'kr',hide_top_toolbar:true,hide_side_toolbar:true,hide_volume:true,hide_legend:false,allow_symbol_change:false,withdateranges:false,save_image:false,calendar:false,details:false,hotlist:false,support_host:'https://www.tradingview.com'});
+  script.onerror=()=>{if(current!==range)return;current=null;widget.replaceChildren();const msg=document.createElement('div');msg.className='tv-chart-placeholder';msg.textContent='차트를 불러오지 못했습니다.';const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='TradingView에서 차트 보기 ↗';msg.append(a);widget.append(msg);};
+  wrap.append(widget,credit);stage.replaceChildren(wrap);wrap.append(script);
+ }
+ controls.forEach(b=>b.addEventListener('click',()=>load(b.dataset.tvRange)));
+ load('12M');
+})();
+</script><div class="market-chart-footer"><span>거래소에 따라 시세 지연 가능</span><a class="market-chart-link" href="https://www.tradingview.com/symbols/NASDAQ-ADI/" target="_blank" rel="noopener noreferrer">상세 차트 ↗</a></div><h3 class="market-financial-title">SEC 공식 재무 데이터</h3><div class="market-grid"><div class="market-stat"><span>연간 매출</span><strong data-sec-key="revenue">—</strong></div><div class="market-stat"><span>영업이익</span><strong data-sec-key="operating_income">—</strong></div><div class="market-stat"><span>순이익</span><strong data-sec-key="net_income">—</strong></div><div class="market-stat"><span>희석 EPS</span><strong data-sec-key="diluted_eps">—</strong></div><div class="market-stat"><span>영업현금흐름</span><strong data-sec-key="operating_cash_flow">—</strong></div><div class="market-stat"><span>잉여현금흐름*</span><strong data-sec-key="free_cash_flow">—</strong></div></div><p data-sec-status aria-live="polite">SEC 공시 데이터 연결 대기 중</p><small>* 잉여현금흐름 = 영업현금흐름 − 유형자산 취득액. USD 기준. 기존 보고서의 분석 시점 수치와 다를 수 있습니다. <a href="https://www.sec.gov/edgar/browse/?CIK=6281" target="_blank" rel="noopener">SEC 공시 원문</a></small>
 <div class="forward-valuation" id="forward-valuation" aria-labelledby="forward-title">
 <div class="forward-heading"><h3 class="market-financial-title" id="forward-title">Forward P/E · 예상 EPS 기준</h3><span class="forward-quote"><span>계산용 최근 주가</span> <strong id="forward-price">—</strong></span></div>
 <p>Yahoo Finance 연간 EPS 컨센서스 · 회계연도별 예상 PER</p>
