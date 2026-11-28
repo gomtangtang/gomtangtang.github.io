@@ -1,0 +1,30 @@
+{
+  "ticker": "NOVT",
+  "cik": "0001076930",
+  "period_end": "2025-12-31",
+  "basis": "GAAP annual, SEC earnings release",
+  "source": "https://www.sec.gov/Archives/edgar/data/1076930/000119312526064191/novt-ex99_1.htm",
+  "metrics": {
+    "revenue": {
+      "value": 980600000
+    },
+    "operating_income": {
+      "value": 94012000
+    },
+    "net_income": {
+      "value": 53829000
+    },
+    "diluted_eps": {
+      "value": 1.47
+    },
+    "operating_cash_flow": {
+      "value": 64056000
+    },
+    "capex": {
+      "value": 15627000
+    },
+    "free_cash_flow": {
+      "value": 48429000
+    }
+  }
+}

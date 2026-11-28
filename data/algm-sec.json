@@ -1,0 +1,30 @@
+{
+  "ticker": "ALGM",
+  "cik": "0000866291",
+  "period_end": "2026-03-27",
+  "basis": "GAAP annual (10-K)",
+  "source": "https://www.sec.gov/Archives/edgar/data/866291/000119312526233537/algm-20260327.htm",
+  "metrics": {
+    "revenue": {
+      "value": 890096000
+    },
+    "operating_income": {
+      "value": 18487000
+    },
+    "net_income": {
+      "value": -14897000
+    },
+    "diluted_eps": {
+      "value": -0.08
+    },
+    "operating_cash_flow": {
+      "value": 163069000
+    },
+    "capex": {
+      "value": 38176000
+    },
+    "free_cash_flow": {
+      "value": 124893000
+    }
+  }
+}
