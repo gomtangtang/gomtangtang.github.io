@@ -18,7 +18,7 @@ jobs:
   build:
     if: github.event_name != 'schedule' || github.event.schedule == '23 1 * * *' || vars.YAHOO_DISPLAY_ALLOWED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -126,6 +126,50 @@ jobs:
         with:
           path: .valuation-cache/algm-eps.json
           key: algm-eps-v1-${{ steps.day.outputs.date }}
+      - uses: actions/cache/restore@v4
+        id: novt-sec-cache
+        with:
+          path: data/novt-sec.json
+          key: novt-sec-v1-${{ steps.day.outputs.date }}
+      - name: Refresh NOVT official SEC figures
+        if: steps.novt-sec-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: python scripts/update_novt_sec.py
+      - uses: actions/cache/save@v4
+        if: steps.novt-sec-cache.outputs.cache-hit != 'true' && hashFiles('data/novt-sec.json') != ''
+        with:
+          path: data/novt-sec.json
+          key: novt-sec-v1-${{ steps.day.outputs.date }}
+      - name: Set NOVT valuation status
+        env:
+          YAHOO_DISPLAY_ALLOWED: ${{ vars.YAHOO_DISPLAY_ALLOWED }}
+        run: |
+          python - <<'PYNOVT'
+          import os, json
+          from pathlib import Path
+          status = 'unavailable' if os.environ.get('YAHOO_DISPLAY_ALLOWED') == 'true' else 'disabled'
+          Path('data/novt-valuation.json').write_text(json.dumps({'status':status,'ticker':'NOVT'}))
+          PYNOVT
+      - uses: actions/cache/restore@v4
+        if: vars.YAHOO_DISPLAY_ALLOWED == 'true'
+        id: novt-eps-cache
+        with:
+          path: .valuation-cache/novt-eps.json
+          key: novt-eps-v1-${{ steps.day.outputs.date }}
+      - name: Refresh NOVT price and EPS estimates
+        if: vars.YAHOO_DISPLAY_ALLOWED == 'true'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          python -m pip install 'yfinance>=0.2.65,<2'
+          python scripts/update_novt_valuation.py --output data/novt-valuation.json --eps-cache .valuation-cache/novt-eps.json
+      - uses: actions/cache/save@v4
+        if: vars.YAHOO_DISPLAY_ALLOWED == 'true' && steps.novt-eps-cache.outputs.cache-hit != 'true' && hashFiles('.valuation-cache/novt-eps.json') != ''
+        with:
+          path: .valuation-cache/novt-eps.json
+          key: novt-eps-v1-${{ steps.day.outputs.date }}
       - name: Set optional analytics site
         env:
           GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
