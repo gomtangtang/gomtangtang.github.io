@@ -18,7 +18,7 @@ jobs:
   build:
     if: github.event_name != 'schedule' || github.event.schedule == '23 1 * * *' || vars.YAHOO_DISPLAY_ALLOWED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -170,6 +170,94 @@ jobs:
         with:
           path: .valuation-cache/novt-eps.json
           key: novt-eps-v1-${{ steps.day.outputs.date }}
+      - uses: actions/cache/restore@v4
+        id: aeis-sec-cache
+        with:
+          path: data/aeis-sec.json
+          key: aeis-sec-v1-${{ steps.day.outputs.date }}
+      - name: Refresh AEIS official SEC figures
+        if: steps.aeis-sec-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: python scripts/update_aeis_sec.py
+      - uses: actions/cache/save@v4
+        if: steps.aeis-sec-cache.outputs.cache-hit != 'true' && hashFiles('data/aeis-sec.json') != ''
+        with:
+          path: data/aeis-sec.json
+          key: aeis-sec-v1-${{ steps.day.outputs.date }}
+      - name: Set AEIS valuation status
+        env:
+          YAHOO_DISPLAY_ALLOWED: ${{ vars.YAHOO_DISPLAY_ALLOWED }}
+        run: |
+          python - <<'PYAEIS'
+          import os, json
+          from pathlib import Path
+          status = 'unavailable' if os.environ.get('YAHOO_DISPLAY_ALLOWED') == 'true' else 'disabled'
+          Path('data/aeis-valuation.json').write_text(json.dumps({'status':status,'ticker':'AEIS'}))
+          PYAEIS
+      - uses: actions/cache/restore@v4
+        if: vars.YAHOO_DISPLAY_ALLOWED == 'true'
+        id: aeis-eps-cache
+        with:
+          path: .valuation-cache/aeis-eps.json
+          key: aeis-eps-v1-${{ steps.day.outputs.date }}
+      - name: Refresh AEIS price and EPS estimates
+        if: vars.YAHOO_DISPLAY_ALLOWED == 'true'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          python -m pip install 'yfinance>=0.2.65,<2'
+          python scripts/update_aeis_valuation.py --output data/aeis-valuation.json --eps-cache .valuation-cache/aeis-eps.json
+      - uses: actions/cache/save@v4
+        if: vars.YAHOO_DISPLAY_ALLOWED == 'true' && steps.aeis-eps-cache.outputs.cache-hit != 'true' && hashFiles('.valuation-cache/aeis-eps.json') != ''
+        with:
+          path: .valuation-cache/aeis-eps.json
+          key: aeis-eps-v1-${{ steps.day.outputs.date }}
+      - uses: actions/cache/restore@v4
+        id: form-sec-cache
+        with:
+          path: data/form-sec.json
+          key: form-sec-v1-${{ steps.day.outputs.date }}
+      - name: Refresh FORM official SEC figures
+        if: steps.form-sec-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: python scripts/update_form_sec.py
+      - uses: actions/cache/save@v4
+        if: steps.form-sec-cache.outputs.cache-hit != 'true' && hashFiles('data/form-sec.json') != ''
+        with:
+          path: data/form-sec.json
+          key: form-sec-v1-${{ steps.day.outputs.date }}
+      - name: Set FORM valuation status
+        env:
+          YAHOO_DISPLAY_ALLOWED: ${{ vars.YAHOO_DISPLAY_ALLOWED }}
+        run: |
+          python - <<'PYFORM'
+          import os, json
+          from pathlib import Path
+          status = 'unavailable' if os.environ.get('YAHOO_DISPLAY_ALLOWED') == 'true' else 'disabled'
+          Path('data/form-valuation.json').write_text(json.dumps({'status':status,'ticker':'FORM'}))
+          PYFORM
+      - uses: actions/cache/restore@v4
+        if: vars.YAHOO_DISPLAY_ALLOWED == 'true'
+        id: form-eps-cache
+        with:
+          path: .valuation-cache/form-eps.json
+          key: form-eps-v1-${{ steps.day.outputs.date }}
+      - name: Refresh FORM price and EPS estimates
+        if: vars.YAHOO_DISPLAY_ALLOWED == 'true'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          python -m pip install 'yfinance>=0.2.65,<2'
+          python scripts/update_form_valuation.py --output data/form-valuation.json --eps-cache .valuation-cache/form-eps.json
+      - uses: actions/cache/save@v4
+        if: vars.YAHOO_DISPLAY_ALLOWED == 'true' && steps.form-eps-cache.outputs.cache-hit != 'true' && hashFiles('.valuation-cache/form-eps.json') != ''
+        with:
+          path: .valuation-cache/form-eps.json
+          key: form-eps-v1-${{ steps.day.outputs.date }}
       - name: Set optional analytics site
         env:
           GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
