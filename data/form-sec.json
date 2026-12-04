@@ -1,0 +1,30 @@
+{
+  "ticker": "FORM",
+  "cik": "0001039399",
+  "period_end": "2025-12-27",
+  "basis": "GAAP annual, 10-K (revenue rounded)",
+  "source": "https://www.sec.gov/Archives/edgar/data/1039399/000103939926000009/form-20251227.htm",
+  "metrics": {
+    "revenue": {
+      "value": 785000000
+    },
+    "operating_income": {
+      "value": 57070000
+    },
+    "net_income": {
+      "value": 54361000
+    },
+    "diluted_eps": {
+      "value": 0.69
+    },
+    "operating_cash_flow": {
+      "value": 115398000
+    },
+    "capex": {
+      "value": 103658000
+    },
+    "free_cash_flow": {
+      "value": 11740000
+    }
+  }
+}
